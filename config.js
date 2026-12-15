@@ -14,7 +14,7 @@ const APPS = [
   { id: "forge", name: "FORGE", kind: "Workout tracker", status: "soon", testUrl: "",
     text: "Log your lifts and runs, follow a program and watch your numbers climb. Works with a Wear OS watch too.",
     tryThis: ["Log one workout", "Track a run or a walk", "Look at your progress charts"] },
-  { id: "glasswright", name: "The Glasswright", kind: "Idle crew game", status: "soon", testUrl: "",
+  { id: "glasswright", name: "The Glasswright", kind: "Idle crew game", status: "open", testUrl: "https://play.google.com/apps/testing/com.N00binNetwork.HackerCollective",
     text: "Build a hacker crew, run the neon city, and outplay the eye that never blinks. No ads, no account.",
     tryThis: ["Hire a crew and send them on jobs", "Leave it, then read the night report", "Fit one cyberware mod"] },
   { id: "bingewatcher", name: "Binge Watcher", kind: "Movie, TV and anime tracker", status: "live",

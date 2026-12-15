@@ -12,9 +12,9 @@ $("yt").href = SITE.youtube; $("mail").href = "mailto:" + SITE.contact;
 
 const card = (a, foot) => `<article class="app"><img src="/img/${a.id}.webp" width="256" height="256" alt=""><h3>${a.name}</h3><p class="kind">${a.kind}</p><p>${a.text}</p><div class="foot">${foot}</div></article>`;
 $("live-cards").innerHTML = APPS.filter(a => a.status === "live").map(a => card(a, `<a class="btn" href="${a.storeUrl}">Get it on Google Play</a>`)).join("");
-$("test-cards").innerHTML = APPS.filter(a => a.status !== "live").map(a => card(a, `<a class="btn gold" href="#join" data-pick="${a.id}">${a.status === "open" ? "Test " + a.name : "Get on the list"}</a><span class="tag ${a.status}">${TAG[a.status]}</span>`)).join("");
+$("test-cards").innerHTML = APPS.filter(a => a.status !== "live").sort((a, b) => (b.status === "open") - (a.status === "open")).map(a => card(a, `<a class="btn gold" href="#join" data-pick="${a.id}">${a.status === "open" ? "Test " + a.name : "Get on the list"}</a><span class="tag ${a.status}">${TAG[a.status]}</span>`)).join("");
 
-const tests = APPS.filter(a => a.status !== "live");
+const tests = APPS.filter(a => a.status !== "live").sort((a, b) => (b.status === "open") - (a.status === "open"));   // open tests first
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
 const KEY = preview ? "n00bin-tester-preview" : "n00bin-tester";
 let saved = read(KEY), app = tests.find(a => a.id === saved.app) || tests[0];
@@ -38,7 +38,7 @@ function draw() {
   }
   const steps = [
     ["group", "Join the tester group", "Sign in with the same Google account your phone's Play Store uses. You only do this once for all the apps.", button(SITE.groupUrl, "Join the group", "Opening soon")],
-    ["invite", `Accept the ${app.name} invite and install it`, open ? "Open this on your phone, accept, then follow the Play Store link on that page." : "This test hasn't started yet. Join the group and I'll email you when it does.", button(open && app.testUrl, "Get the app", "Not open yet")],
+    ["invite", `Accept the invite and install ${app.name}`, open ? "Open this on your phone, accept, then follow the Play Store link on that page." : "This test hasn't started yet. Join the group and I'll email you when it does.", button(open && app.testUrl, "Get the app", "Not open yet")],
     ["stay", "Keep it for 14 days", wait, ""],
     ["use", "Give it a proper go", app.tryThis.join(". ") + ".", ""],
     ["tell", "Tell me what you think", "It takes about two minutes. Bad news is welcome.", button(SITE.feedbackUrl, "Give feedback", "Opening soon")]
