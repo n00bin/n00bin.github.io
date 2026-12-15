@@ -7,11 +7,12 @@ if (preview) {
   APPS.forEach(a => { if (a.status === "soon") { a.status = "open"; a.testUrl = "#join"; } });
   $("note").hidden = false; $("note").textContent = "Preview: this is how it looks once testing opens. The join buttons don't go anywhere yet.";
 }
-const TAG = { open: "Testers wanted", soon: "Test opening soon", live: "On the Play Store" };
+const TAG = { open: "Testers wanted", soon: "Test opening soon" };
 $("yt").href = SITE.youtube; $("mail").href = "mailto:" + SITE.contact;
 
-$("cards").innerHTML = APPS.map(a => `<article class="app"><img src="/img/${a.id}.webp" width="256" height="256" alt=""><h3>${a.name}</h3><p class="kind">${a.kind}</p><p>${a.text}</p>
-<div class="foot">${a.status === "live" ? `<a class="btn" href="${a.storeUrl}">Get it on Google Play</a>` : `<a class="btn gold" href="#join" data-pick="${a.id}">${a.status === "open" ? "Test " + a.name : "Get on the list"}</a>`}<span class="tag ${a.status}">${TAG[a.status]}</span></div></article>`).join("");
+const card = (a, foot) => `<article class="app"><img src="/img/${a.id}.webp" width="256" height="256" alt=""><h3>${a.name}</h3><p class="kind">${a.kind}</p><p>${a.text}</p><div class="foot">${foot}</div></article>`;
+$("live-cards").innerHTML = APPS.filter(a => a.status === "live").map(a => card(a, `<a class="btn" href="${a.storeUrl}">Get it on Google Play</a>`)).join("");
+$("test-cards").innerHTML = APPS.filter(a => a.status !== "live").map(a => card(a, `<a class="btn gold" href="#join" data-pick="${a.id}">${a.status === "open" ? "Test " + a.name : "Get on the list"}</a><span class="tag ${a.status}">${TAG[a.status]}</span>`)).join("");
 
 const tests = APPS.filter(a => a.status !== "live");
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
@@ -55,6 +56,6 @@ $("steps").addEventListener("change", e => {
 });
 const choose = id => { app = tests.find(a => a.id === id); saved.app = id; save(); draw(); };
 $("pick").addEventListener("change", e => choose(e.target.value));
-$("cards").addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (b) choose(b.dataset.pick); });
+$("test-cards").addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (b) choose(b.dataset.pick); });
 draw();
 }
