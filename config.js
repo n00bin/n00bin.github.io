@@ -1,7 +1,7 @@
 // The only file to edit when something changes. Empty links show as "opening soon".
 const SITE = {
-  // Goes through Google's account picker: the plain group link shows signed-out people "You don't have permission".
-  groupUrl: "https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fn00bin-app-testers",
+  // Goes through Google's account picker: the plain group link tells non-members "You don't have permission", its About page does not.
+  groupUrl: "https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fn00bin-app-testers%2Fabout",
   feedbackUrl: "https://docs.google.com/forms/d/e/1FAIpQLSewIrI5rEwhpLNhsLa17uPSTXc_A9fbWfjn6HPVjLgPj_6L2A/viewform",
   contact: "n00binhard@gmail.com",
   youtube: "https://www.youtube.com/@N00binHard"
