@@ -1,0 +1,23 @@
+// The only file to edit when something changes. Empty links show as "opening soon".
+const SITE = {
+  groupUrl: "",      // the Google Group's page, e.g. https://groups.google.com/g/NAME
+  feedbackUrl: "",   // the feedback form's link
+  contact: "n00binhard@gmail.com",
+  youtube: "https://www.youtube.com/@N00binHard"
+};
+// status: "soon" = test not started, "open" = testers wanted now, "live" = on the Play Store.
+// testUrl: Play Console > Closed testing > Testers > "Copy link" (shown only once the test is published).
+const APPS = [
+  { id: "wordami", name: "Wordami", kind: "Language learning", status: "soon", testUrl: "",
+    text: "Learn a language in little lessons, with listening and speaking practice and a parrot called Ami.",
+    tryThis: ["Finish two lessons", "Do one speaking practice", "Come back on a second day"] },
+  { id: "forge", name: "FORGE", kind: "Workout tracker", status: "soon", testUrl: "",
+    text: "Log your lifts and runs, follow a program and watch your numbers climb. Works with a Wear OS watch too.",
+    tryThis: ["Log one workout", "Track a run or a walk", "Look at your progress charts"] },
+  { id: "glasswright", name: "The Glasswright", kind: "Idle crew game", status: "soon", testUrl: "",
+    text: "Build a hacker crew, run the neon city, and outplay the eye that never blinks. No ads, no account.",
+    tryThis: ["Hire a crew and send them on jobs", "Leave it, then read the night report", "Fit one cyberware mod"] },
+  { id: "bingewatcher", name: "Binge Watcher", kind: "Movie, TV and anime tracker", status: "live",
+    storeUrl: "https://play.google.com/store/apps/details?id=com.onrender.watchwise_kmo5.twa",
+    text: "Keep track of what you've watched and what's next, with picks based on your own ratings.", tryThis: [] }
+];

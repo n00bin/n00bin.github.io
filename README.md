@@ -1,6 +1,10 @@
 # n00bin.github.io
 
-The root of the n00bin GitHub Pages address. It holds one thing: `.well-known/assetlinks.json`, which tells
+The root of the n00bin GitHub Pages address: the N00bin Apps site (app list and tester sign-up) and
+`.well-known/assetlinks.json`. To open a test, edit `config.js` only: the Google Group link, the feedback form link,
+and each app's `status` and `testUrl`. Add `?preview=1` to the address to see the page as it looks with tests open.
+
+`.well-known/assetlinks.json` must stay. It tells
 Android that the Wordami app (`com.n00bin.wordami`) belongs to this address, so the app opens
 https://n00bin.github.io/gintaras/ full-screen with no browser bar.
 
