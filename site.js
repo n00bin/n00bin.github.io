@@ -37,7 +37,7 @@ function draw() {
     wait += `<span class="days" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i${i < gone ? ' class="on"' : ""}></i>`).join("")}</span>`;
   }
   const steps = [
-    ["group", "Join the tester group", "Sign in with the same Google account your phone's Play Store uses. You only do this once for all the apps.", button(SITE.groupUrl, "Join the group", "Opening soon")],
+    ["group", "Join the tester group", "Pick the same Google account your phone's Play Store uses, then tap Join group. You only do this once for all the apps.", button(SITE.groupUrl, "Join the group", "Opening soon")],
     ["invite", `Accept the invite and install ${app.name}`, open ? "Open this on your phone, accept, then follow the Play Store link on that page." : "This test hasn't started yet. Join the group and I'll email you when it does.", button(open && app.testUrl, "Get the app", "Not open yet")],
     ["stay", "Keep it for 14 days", wait, ""],
     ["use", "Give it a proper go", app.tryThis.join(". ") + ".", ""],
