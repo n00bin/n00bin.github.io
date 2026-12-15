@@ -1,7 +1,7 @@
 // The only file to edit when something changes. Empty links show as "opening soon".
 const SITE = {
   groupUrl: "https://groups.google.com/g/n00bin-app-testers",
-  feedbackUrl: "",   // the feedback form's link
+  feedbackUrl: "https://docs.google.com/forms/d/e/1FAIpQLSewIrI5rEwhpLNhsLa17uPSTXc_A9fbWfjn6HPVjLgPj_6L2A/viewform",
   contact: "n00binhard@gmail.com",
   youtube: "https://www.youtube.com/@N00binHard"
 };
