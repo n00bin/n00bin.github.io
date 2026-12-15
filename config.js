@@ -8,7 +8,7 @@ const SITE = {
 // status: "soon" = test not started, "open" = testers wanted now, "live" = on the Play Store.
 // testUrl: Play Console > Closed testing > Testers > "Copy link" (shown only once the test is published).
 const APPS = [
-  { id: "wordami", name: "Wordami", kind: "Language learning", status: "soon", testUrl: "",
+  { id: "wordami", name: "Wordami", kind: "Language learning", status: "open", testUrl: "https://play.google.com/apps/testing/com.n00bin.wordami",
     text: "Learn a language in little lessons, with listening and speaking practice and a parrot called Ami.",
     tryThis: ["Finish two lessons", "Do one speaking practice", "Come back on a second day"] },
   { id: "forge", name: "FORGE", kind: "Workout tracker", status: "soon", testUrl: "",
