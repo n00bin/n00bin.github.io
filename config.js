@@ -3,6 +3,8 @@ const SITE = {
   // Goes through Google's account picker: the plain group link tells non-members "You don't have permission", its About page does not.
   groupUrl: "https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fn00bin-app-testers%2Fabout",
   feedbackUrl: "https://docs.google.com/forms/d/e/1FAIpQLSewIrI5rEwhpLNhsLa17uPSTXc_A9fbWfjn6HPVjLgPj_6L2A/viewform",
+  // /ideas/ sends people here. Apps link to /ideas/, so if the form ever changes, change it here and no app needs an update.
+  ideasUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfZwT9qUb3evlugKWUe8uKY-iAbYXIA1Xb-SAxd0Y9MzjDV3g/viewform",
   contact: "n00binhard@gmail.com",
   youtube: "https://www.youtube.com/@N00binHard"
 };
