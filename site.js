@@ -37,15 +37,15 @@ function draw() {
     wait += `<span class="days" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i${i < gone ? ' class="on"' : ""}></i>`).join("")}</span>`;
   }
   const steps = [
-    ["group", "Join the tester group", "Pick the same Google account your phone's Play Store uses, then tap Join group. You only do this once for all the apps.", button(SITE.groupUrl, "Join the group", "Opening soon")],
-    ["invite", `Accept the invite and install ${app.name}`, open ? "Open this on your phone, accept, then follow the Play Store link on that page." : "This test hasn't started yet. Join the group and I'll email you when it does.", button(open && app.testUrl, "Get the app", "Not open yet")],
+    ["group", "Join the tester group", "Pick the same Google account your phone's Play Store uses, then tap Join group. You only do this once for all the apps. You'll land on a page that says \"No conversations yet\". That means it worked. Come back here for step 2.", button(SITE.groupUrl, "Join the group", "Opening soon")],
+    ["invite", `Accept the invite and install ${app.name}`, open ? "Open this on your phone and tap <b>Become a tester</b>, then use the Google Play link on that page to install. If it says the app isn't available, wait a few hours and try again." : "This test hasn't started yet. Join the group and I'll email you when it does.", button(open && app.testUrl, "Get the app", "Not open yet")],
     ["stay", "Keep it for 14 days", wait, ""],
     ["use", "Give it a proper go", app.tryThis.join(". ") + ".", ""],
     ["tell", "Tell me what you think", "It takes about two minutes. Bad news is welcome.", button(SITE.feedbackUrl, "Give feedback", "Opening soon")]
   ];
-  $("steps").innerHTML = steps.map(([k, t, more, act]) => {
+  $("steps").innerHTML = steps.map(([k, t, more, act], i) => {
     const on = k === "group" ? saved.group : s[k];
-    return `<li class="${on ? "done" : ""}"><input type="checkbox" id="s-${k}" data-k="${k}"${on ? " checked" : ""}><label for="s-${k}">${t}</label><div class="more">${more}</div>${act ? `<div class="act">${act}</div>` : ""}</li>`;
+    return `<li class="${on ? "done" : ""}"><input type="checkbox" id="s-${k}" data-k="${k}"${on ? " checked" : ""}><label for="s-${k}">${i + 1}. ${t}</label><div class="more">${more}</div>${act ? `<div class="act">${act}</div>` : ""}</li>`;
   }).join("");
 }
 $("steps").addEventListener("change", e => {
