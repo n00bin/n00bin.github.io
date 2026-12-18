@@ -10,11 +10,16 @@ if (preview) {
 const TAG = { open: "Testers wanted", soon: "Test opening soon" };
 $("yt").href = SITE.youtube; $("mail").href = "mailto:" + SITE.contact;
 
-const card = (a, foot) => `<article class="app"><img src="/img/${a.id}.webp" width="256" height="256" alt=""><h3>${a.name}</h3><p class="kind">${a.kind}</p><p>${a.text}</p><div class="foot">${foot}</div></article>`;
-$("live-cards").innerHTML = APPS.filter(a => a.status === "live").map(a => card(a, `<a class="btn" href="${a.storeUrl}">Get it on Google Play</a>`)).join("");
-$("test-cards").innerHTML = APPS.filter(a => a.status !== "live").sort((a, b) => (b.status === "open") - (a.status === "open")).map(a => card(a, `<a class="btn gold" href="#join" data-pick="${a.id}">${a.status === "open" ? "Test " + a.name : "Get on the list"}</a><span class="tag ${a.status}">${TAG[a.status]}</span>`)).join("");
-
+const card = (a, foot) => `<article class="app"><img src="/img/${a.id}.webp" width="256" height="256" alt=""><h4>${a.name}</h4><p class="kind">${a.kind}</p><p>${a.text}</p><div class="foot">${foot}</div></article>`;
+// Cards grouped under their category. An app whose category isn't in CATEGORIES still shows, at the end.
+const grouped = (apps, cols, foot) => [...new Set([...CATEGORIES, ...apps.map(a => a.category || "More apps")])].map(c => {
+  const own = apps.filter(a => (a.category || "More apps") === c);
+  return own.length ? `<section class="cat" style="--n:${Math.min(own.length, cols)}"><h3>${c}</h3>${own.map(a => card(a, foot(a))).join("")}</section>` : "";
+}).join("");
 const tests = APPS.filter(a => a.status !== "live").sort((a, b) => (b.status === "open") - (a.status === "open"));   // open tests first
+$("live-cards").innerHTML = grouped(APPS.filter(a => a.status === "live"), 2, a => `<a class="btn" href="${a.storeUrl}">Get it on Google Play</a>`);
+$("test-cards").innerHTML = grouped(tests, 3, a => `<a class="btn gold" href="#join" data-pick="${a.id}">${a.status === "open" ? "Test " + a.name : "Get on the list"}</a><span class="tag ${a.status}">${TAG[a.status]}</span>`);
+
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
 const KEY = preview ? "n00bin-tester-preview" : "n00bin-tester";
 let saved = read(KEY), app = tests.find(a => a.id === saved.app) || tests[0];
